@@ -41,67 +41,68 @@ python train.py --convert_legacy
 
 ## 训练
 
-  # 实验命令 （--use_llm）
-  1. MultiWOZ 训练 --use_llm
+### MultiWOZ
 
-  python scripts/train_multiwoz.py
+```bash
+# 默认设置（--use_llm）
+python scripts/train_multiwoz.py
 
-  # 自定义参数
-  python scripts/train_multiwoz.py --epochs 15 --batch_size 8 --learning_rate 1e-4 
+# 自定义参数
+python scripts/train_multiwoz.py --epochs 15 --batch_size 8 --learning_rate 1e-4
 
-  # 恢复训练
-  python scripts/train_multiwoz.py --resume checkpoints/multiwoz/checkpoint_epoch5.pt
+# 恢复训练
+python scripts/train_multiwoz.py --resume checkpoints/multiwoz/checkpoint_epoch5.pt
 
-  2. MultiWOZ 评估
+# 评估
+python scripts/eval_multiwoz.py
 
-  python scripts/eval_multiwoz.py
+# 指定 checkpoint
+python scripts/eval_multiwoz.py --checkpoint checkpoints/multiwoz/best_model.pt
+```
 
-  # 指定 ckpt
-  python scripts/eval_multiwoz.py --checkpoint checkpoints/multiwoz/best_model.pt
+### SGD
 
+```bash
+# 训练
+python scripts/train_sgd.py
 
-  3. SGD 训练
+# 自定义参数
+python scripts/train_sgd.py --epochs 15 --batch_size 8
 
-  python scripts/train_sgd.py
+# 恢复训练
+python scripts/train_sgd.py --resume checkpoints/sgd/checkpoint_epoch5.pt
 
-  # 自定义参数
-  python scripts/train_sgd.py --epochs 15 --batch_size 8
+# 评估
+python scripts/eval_sgd.py
 
-  # 恢复训练
-  python scripts/train_sgd.py --resume checkpoints/sgd/checkpoint_epoch5.pt
+# 指定 checkpoint
+python scripts/eval_sgd.py --checkpoint checkpoints/sgd/best_model.pt
 
-  4. SGD 评估
+# 跨服务评估
+python scripts/eval_sgd.py --cross_domain
+```
 
-  python scripts/eval_sgd.py
+### 输出目录结构
 
-  # 指定 checkpoint
-  python scripts/eval_sgd.py --checkpoint checkpoints/sgd/best_model.pt
+```
+checkpoints/
+├── multiwoz/
+│   ├── best_model.pt
+│   └── checkpoint_epoch*.pt
+└── sgd/
+    ├── best_model.pt
+    └── checkpoint_epoch*.pt
 
-  # 跨服务评估
-  python scripts/eval_sgd.py --cross_domain
-
-  输出目录结构
-
-  checkpoints/
-  ├── multiwoz/
-  │   ├── best_model.pt
-  │   └── checkpoint_epoch*.pt
-  └── sgd/
-      ├── best_model.pt
-      └── checkpoint_epoch*.pt
-
-  eval_results/
-  ├── multiwoz/
-  │   ├── eval_results_*.json
-  │   └── multiwoz_cross_domain_*.json
-  └── sgd/
-      ├── eval_results_*.json
-      └── sgd_cross_service_*.json
-
-      
+eval_results/
+├── multiwoz/
+│   ├── eval_results_*.json
+│   └── multiwoz_cross_domain_*.json
+└── sgd/
+    ├── eval_results_*.json
+    └── sgd_cross_service_*.json
+```
 
 ## 推理
-
 
 ### 代码调用
 
@@ -151,8 +152,7 @@ python -m pytest tests/test_components.py -v
 
 ## 配置说明
 
-主要配置项在 `config.py` 
-
+主要配置项在 `config.py`
 
 ## 核心架构
 
@@ -178,4 +178,3 @@ User Utterance + History
          ↓
     Action / Response
 ```
-
